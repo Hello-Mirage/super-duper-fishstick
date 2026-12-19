@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#070914">
+  <meta name="description" content="An interactive mobile-first web app showcasing that it was made using Gemini Helium, built right from a phone.">
+  <title>Gemini Helium × Phone Build</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="heliumCanvas" aria-hidden="true"></canvas>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>He<span class="brand-sub">02</span></span>
+    </div>
+    <div class="topbar-actions">
+      <div class="orb-counter" aria-live="polite" title="Tap anywhere to float more helium orbs">
+        <span class="counter-icon" aria-hidden="true">○</span>
+        <span id="orbCount">0</span>
+        <span class="counter-label">orbs</span>
+      </div>
+      <button id="motionToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Pause background orbs">
+        Pause
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill-row">
+        <span class="pill pill-helium">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Made with Gemini Helium
+        </span>
+        <span class="pill pill-phone">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+          Built from a Phone
+        </span>
+      </div>
+
+      <h1 class="hero-title">
+        Zero laptops.<br>
+        <span class="gradient-text">Pure pocket power.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        This entire web app was prompted, shaped, and built straight from a smartphone using <strong>Gemini Helium</strong>. Tap anywhere to release helium orbs.
+      </p>
+
+      <div class="cta-row">
+        <button id="boostBtn" class="btn btn-primary" type="button">
+          Release Helium Burst
+        </button>
+        <button id="shareBtn" class="btn btn-secondary" type="button">
+          Share Proof
+        </button>
+      </div>
+    </section>
+
+    <section class="showcase-grid" aria-label="Build identity">
+      <button id="elementCard" class="glass-card element-card" type="button" aria-label="Toggle Helium build specs">
+        <div class="element-top">
+          <span class="element-number">02</span>
+          <span class="element-mass">4.0026</span>
+        </div>
+
+        <div class="element-atom" aria-hidden="true">
+          <div class="orbit orbit-a"><span class="electron"></span></div>
+          <div class="orbit orbit-b"><span class="electron"></span></div>
+          <span class="element-symbol">He</span>
+        </div>
+
+        <div id="elementFront" class="element-meta">
+          <div class="element-name">Gemini Helium</div>
+          <div class="element-tag">Noble AI · Built Mobile</div>
+          <span class="tap-hint">Tap card to inspect</span>
+        </div>
+
+        <div id="elementBack" class="element-specs" hidden>
+          <div class="spec-row"><span>Model</span><strong>Gemini Helium</strong></div>
+          <div class="spec-row"><span>Device</span><strong>Smartphone</strong></div>
+          <div class="spec-row"><span>Laptops Used</span><strong>0</strong></div>
+          <div class="spec-row"><span>Input</span><strong>Thumbs + Voice</strong></div>
+          <span class="tap-hint">Tap to return</span>
+        </div>
+      </button>
+
+      <div class="glass-card phone-card">
+        <div class="card-header">
+          <span class="card-kicker">Pocket Studio</span>
+          <button id="replayBtn" class="mini-btn" type="button">Replay</button>
+        </div>
+        <div class="phone-frame" aria-label="Simulated phone build log">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <div class="phone-status">
+              <span>Mobile Session</span>
+              <span class="status-live">● LIVE</span>
+            </div>
+            <div id="terminalLog" class="terminal-log" role="log" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Highlights">
+      <article class="glass-card feature-card">
+        <div class="feature-icon icon-helium" aria-hidden="true">✦</div>
+        <h2>Gemini Helium Engine</h2>
+        <p>Designed, styled, and engineered in real time through a conversation with Gemini Helium.</p>
+      </article>
+
+      <article class="glass-card feature-card">
+        <div class="feature-icon icon-phone" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+        </div>
+        <h2>100% Phone-Originated</h2>
+        <p>Created on the go with thumb-typed prompts—proof that shipping ideas doesn't wait for a desk.</p>
+      </article>
+
+      <article class="glass-card feature-card">
+        <div class="feature-icon icon-fast" aria-hidden="true">⚡</div>
+        <h2>Lightweight &amp; Responsive</h2>
+        <p>Pure HTML, CSS, and JavaScript. No frameworks, no build step, smooth on any screen size.</p>
+      </article>
+    </section>
+
+    <section class="glass-card inspector" aria-label="Live device inspector">
+      <div class="card-header">
+        <span class="card-kicker">Your Screen Right Now</span>
+        <span id="deviceBadge" class="mini-badge">Detecting…</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat">
+          <span class="stat-label">Viewport</span>
+          <strong id="viewportStat" class="stat-value">—</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Orientation</span>
+          <strong id="orientationStat" class="stat-value">—</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Input Mode</span>
+          <strong id="inputStat" class="stat-value">—</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">System Theme</span>
+          <strong id="themeStat" class="stat-value">—</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with <strong>Gemini Helium</strong> · Built from a <strong>Phone</strong></p>
+    <p class="footer-sub">super-duper-fishstick · <span id="year">2026</span></p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

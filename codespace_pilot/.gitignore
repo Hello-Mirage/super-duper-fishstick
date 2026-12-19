@@ -1,0 +1,17 @@
+# Flutter / Dart build artifacts and caches
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+
+# IDE / OS metadata
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Python bytecode (termux_bridge)
+__pycache__/
+*.py[cod]
